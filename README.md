@@ -34,6 +34,21 @@ results/results.csv    the shared table every level appends to
 writing/               one article per level
 ```
 
+## Lessons
+
+Each lesson has an article (`writing/`), a Colab notebook (`notebooks/`), reference
+solutions (`solutions/`) and a video outline (`video/`). See `LESSON_TEMPLATE.md`
+for the structure and the release checklist.
+
+| Lesson | Notebook |
+|---|---|
+| 0. Data, metrics, baselines | `notebooks/00_foundation.ipynb` |
+
+Notebooks use the standard, unmodified ESCI files, downloaded by `search/download.py`
+(about 1.2 GB). Notebooks are generated from `tools/make_notebook_NN.py`; edit that,
+not the `.ipynb`. To verify a notebook runs end to end:
+`python3 tools/make_notebook_00.py --solved`, then execute `/tmp/00_foundation_solved.ipynb`.
+
 ## Level 0 usage
 
 ```

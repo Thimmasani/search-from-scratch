@@ -46,12 +46,15 @@ def load_examples(locale="us", small=True):
     return d.reset_index(drop=True)
 
 
-def load_products(product_ids=None, locale="us"):
+def load_products(product_ids=None, locale="us", columns=None):
     """Product table indexed by product_id. Pass a set of ids to keep memory
-    small (the full file is 1.1 GB)."""
+    small (the full file is 1.1 GB). `columns` picks which text fields to
+    load (default: all); descriptions dominate memory, so ask only for what
+    you use."""
+    cols = ["product_id"] + [c for c in (columns or PRODUCT_COLS) if c != "product_id"]
     t = pq.read_table(
         PRODUCTS,
-        columns=PRODUCT_COLS + ["product_locale"],
+        columns=cols + ["product_locale"],
         filters=[("product_locale", "=", locale)],
     ).to_pandas()
     if product_ids is not None:

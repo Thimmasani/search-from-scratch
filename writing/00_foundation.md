@@ -4,6 +4,10 @@ description: "Before building any search model: the Amazon ESCI dataset, ranking
 pubDate: 'Nov 21 2026'
 ---
 *Series: Building E-commerce Search From Scratch. Part 0 of the roadmap (Level 0). Every later part adds rows to the results table built here.*
+
+**Run it yourself:** [Colab notebook](https://colab.research.google.com/github/Thimmasani/search-from-scratch/blob/main/notebooks/00_foundation.ipynb) (exercises with tests, about 45 minutes, CPU only).
+
+**After this lesson you can:** explain the four ESCI labels and why splits are made by query; compute DCG, NDCG@k and MRR by hand and in code; say what a random and a perfect ranking score on this data; and explain why one system scored 0.68 in one evaluation setup and 0.25 in another.
 ---
 Search projects usually start with a model and add an evaluation afterward. This series starts with the evaluation, because a number like "NDCG 0.68" means nothing until you know what it was measured on, what a bad system scores, and what a perfect one scores. This part builds that frame and then scores systems that learn nothing.
 
